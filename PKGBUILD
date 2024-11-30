@@ -91,8 +91,6 @@ if ((_systemd_UPSTREAM)); then
 fi
 
 _backports=(
-  # shutdown: close DM block device before issuing DM_DEV_REMOVE ioctl
-  'b76730f3fe0e824db001b38c8ea848302be786ee'
 )
 
 _reverts=(
