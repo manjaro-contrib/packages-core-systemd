@@ -9,7 +9,7 @@ pkgname=('systemd'
          'systemd-libs'
          'systemd-resolvconf'
          'systemd-sysvcompat'
-         'systemd-tests'
+#         'systemd-tests'
          'systemd-ukify')
 _kernel='linux612'
 # Upstream versioning is incompatible with pacman's version comparisons, one
