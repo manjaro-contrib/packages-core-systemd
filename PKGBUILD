@@ -16,7 +16,7 @@ _kernel='linux614'
 # way or another. We use proper version for pacman here (no dash for rc
 # release!), and change in source array below.
 pkgver='257.5'
-pkgrel=1
+pkgrel=2
 arch=('x86_64')
 license=('LGPL-2.1-or-later')
 url='https://www.github.com/systemd/systemd'
@@ -92,6 +92,8 @@ if [ -f /.build/build.dist ] && [ -d /usr/src/packages/SOURCES ] &&  [ -d /usr/s
 fi
 
 _backports=(
+  # fast-forward to current v257-stable
+  "v${pkgver}..1fb1f637baa979fd58fef67ea72b3e7255a99e21"
 )
 
 _reverts=(
@@ -111,7 +113,7 @@ prepare() {
   local _c _l
   for _c in "${_backports[@]}"; do
     if [[ "${_c}" == *..* ]]; then _l='--reverse'; else _l='--max-count=1'; fi
-    git log --oneline "${_l}" "${_c}"
+    git --no-pager log --oneline "${_l}" "${_c}"
     git cherry-pick --mainline 1 --no-commit "${_c}"
   done
   for _c in "${_reverts[@]}"; do
