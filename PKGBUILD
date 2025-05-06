@@ -16,7 +16,7 @@ _kernel='linux614'
 # way or another. We use proper version for pacman here (no dash for rc
 # release!), and change in source array below.
 pkgver='257.5'
-pkgrel=2
+pkgrel=3
 arch=('x86_64')
 license=('LGPL-2.1-or-later')
 url='https://www.github.com/systemd/systemd'
@@ -94,6 +94,8 @@ fi
 _backports=(
   # fast-forward to current v257-stable
   "v${pkgver}..1fb1f637baa979fd58fef67ea72b3e7255a99e21"
+  # https://github.com/systemd/systemd/pull/36881
+  9c5f66da3248318efd845ad4913657b23d63e2ae
 )
 
 _reverts=(
