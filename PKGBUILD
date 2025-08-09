@@ -16,7 +16,7 @@ _kernel='linux615'
 # way or another. We use proper version for pacman here (no dash for rc
 # release!), and change in source array below.
 pkgver=257.8
-pkgrel=2
+pkgrel=3
 arch=('x86_64')
 license=('LGPL-2.1-or-later')
 url='https://www.github.com/systemd/systemd'
@@ -98,6 +98,10 @@ _reverts=(
   # resolved: don't wait for TLS close_notify replies unnecessarily
   # https://github.com/systemd/systemd/issues/38509
   '12a455db368340733ac9a701d9a5864b612d3408'
+  # revert "hwdb: disable Asus ROG keyboards sending poweroff"
+  # https://forum.manjaro.org/t/180406/9
+  # https://github.com/systemd/systemd/issues/38502
+  '6428c0f48028e09bf5b750fb3fd1f4a3dac7e24e'
 )
 
 prepare() {
