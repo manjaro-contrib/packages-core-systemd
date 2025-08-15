@@ -16,7 +16,7 @@ _kernel='linux615'
 # way or another. We use proper version for pacman here (no dash for rc
 # release!), and change in source array below.
 pkgver=257.8
-pkgrel=3
+pkgrel=4
 arch=('x86_64')
 license=('LGPL-2.1-or-later')
 url='https://www.github.com/systemd/systemd'
@@ -92,6 +92,9 @@ if [ -f /.build/build.dist ] && [ -d /usr/src/packages/SOURCES ] &&  [ -d /usr/s
 fi
 
 _backports=(
+  # https://github.com/systemd/systemd/issues/38515
+  # https://github.com/systemd/systemd/pull/38519
+  570210eb281f33e4c013cfdabc142838691aaa9f
 )
 
 _reverts=(
