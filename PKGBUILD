@@ -11,12 +11,12 @@ pkgname=('systemd'
          'systemd-sysvcompat'
          'systemd-tests'
          'systemd-ukify')
-_kernel='linux616'
+_kernel='linux617'
 # Upstream versioning is incompatible with pacman's version comparisons, one
 # way or another. We use proper version for pacman here (no dash for rc
 # release!), and change in source array below.
-pkgver=257.9
-pkgrel=2
+pkgver=257.10
+pkgrel=1
 arch=('x86_64')
 license=('LGPL-2.1-or-later')
 url='https://www.github.com/systemd/systemd'
@@ -56,7 +56,7 @@ source=("git+https://github.com/systemd/systemd#tag=v${pkgver/rc/-rc}?signed"
         '30-systemd-tmpfiles.hook'
         '30-systemd-udev-reload.hook'
         '30-systemd-update.hook')
-sha512sums=('27daa6035ef853ec802f8423c9d8d90810c2b0f71af2ec7d21d468905eacc109497e2186d15834856c006fea71cf9b96278d26a20e48bb212b7c049eac9fdd08'
+sha512sums=('f895835af18bbd994fb6bd2643288c35607373d163bcb57fc12bc5cd728ec53fd61f5752fe4524fda65c75f416a71f2dd88116a19e5d1717d6f907df4cd3b209'
             'c0bc52f38888a58bb048d7283940f5030e45d0b4ef5745a293ed4b747bd1a44f1702e1d338850e39c6300e0787789619f04bd0f19cab99c76c65156abdf59326'
             '72dfd0e513e61f391d2b0bf8d9f13c6e2d2732dd7bd52413dccc791c562ab6265062c17d5abe60a42db0775e0b2352eba5e18d14fa2740c176d82edac4867c32'
             'bc517e5435253e202465532c4b2224cfe31d8cf1251de50dab5c339f70811fb5d9ca90d659315a1e7d075a9c812ba6563541140eaf92f2ed7c5291eb3efa1359'
