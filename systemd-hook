@@ -10,14 +10,14 @@ skip_chrooted() {
 systemd_live() {
   skip_chrooted
 
-  if ! systemd-notify --booted >/dev/null 2>&1; then
+  if ! systemd-notify --booted; then
     echo >&2 "  Skipped: Current root is not booted."
     exit 0
   fi
 }
 
 udevd_live() {
-  skip_chrooted
+  systemd_live
 
   if [ ! -S /run/udev/control ]; then
     echo >&2 "  Skipped: Device manager is not running."
@@ -93,4 +93,3 @@ case "$op" in
 esac
 
 exit 0
-
