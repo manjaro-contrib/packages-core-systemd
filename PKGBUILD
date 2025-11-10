@@ -16,7 +16,7 @@ _kernel='linux617'
 # way or another. We use proper version for pacman here (no dash for rc
 # release!), and change in source array below.
 pkgver=258.2
-pkgrel=1
+pkgrel=2
 arch=('x86_64')
 license=('LGPL-2.1-or-later')
 url='https://www.github.com/systemd/systemd'
@@ -95,6 +95,8 @@ _backports=(
   # https://github.com/systemd/systemd/issues/38515
   # https://github.com/systemd/systemd/pull/38519
   570210eb281f33e4c013cfdabc142838691aaa9f
+  # core: assign TTY to PAM context when TTYPath= is specified
+  'f0fdb69a8d83b543841e5ae1879241619959d881'
 )
 
 _reverts=(
