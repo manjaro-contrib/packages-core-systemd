@@ -35,7 +35,7 @@ validpgpkeys=('63CDA1E5D3FC22B998D20DD6327F26951A015CC4'  # Lennart Poettering <
               '5C251B5FC54EB2F80F407AAAC54CA336CFEB557E') # Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl>
 # For pacman's version comparisons $pkgver is missing the dash that would be
 # in an upstream rc version so add it back when fetching the tag from github.
-source=("git+https://github.com/systemd/systemd#tag=v${pkgver/rc/-rc}?signed"
+source=("git+https://github.com/systemd/systemd?signed#tag=v${pkgver/rc/-rc}"
         '0001-Use-Arch-Linux-device-access-groups.patch'
         # bootloader files
         'manjaro.conf'
@@ -94,12 +94,11 @@ fi
 _backports=(
   # hwdb/keyboard: fix match for for X+ Piccolo, again
   '7a53696201adccecb7ad1b49ad825c02842c6845'
+  # units: drop Before=sockets.target from networkd resolve hook
+  '20572a8938dd017a23478a66c04f5768b763cb56'
 )
 
 _reverts=(
-  # units: order networkd resolve hook After=network-pre.target
-  # https://github.com/systemd/systemd/issues/42353
-  '6f5079de5d5eab115635a959a68af8438f3d88fd'
 )
 
 prepare() {
