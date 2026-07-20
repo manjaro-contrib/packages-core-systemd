@@ -15,8 +15,8 @@ _kernel='linux70'
 # Upstream versioning is incompatible with pacman's version comparisons, one
 # way or another. We use proper version for pacman here (no dash for rc
 # release!), and change in source array below.
-pkgver=260.2
-pkgrel=2
+pkgver=260.3
+pkgrel=1
 arch=('x86_64')
 license=('LGPL-2.1-or-later')
 url='https://www.github.com/systemd/systemd'
@@ -56,7 +56,7 @@ source=("git+https://github.com/systemd/systemd?signed#tag=v${pkgver/rc/-rc}"
         '35-systemd-enqueue-marked.hook'
         '35-systemd-udev-reload.hook'
         '35-systemd-update.hook')
-sha512sums=('ef2268a157abe0cf1678e3eb6bb45ba2e1083f4911176a1099b2ab7bae2eecb03d48bc2057139d13740f79835bcb0cdfd762451563f29405a53685e1c49bc236'
+sha512sums=('817cc283345844a741391e5cc524bfa59162d8b9d4dc42a83410cc84f527af9c0353f247995c332f84c94650a5682f78fbefc9fa2d9bff3295cc17d7e4b78b80'
             'ddb9401e47d0bf01874f255803a4b2167ec631484189d29d03694101fd9c77724e735f16d99c5f4ffd8061ae78839b2826ff0e0a925a6f0dbca25f2cfb271a82'
             '72dfd0e513e61f391d2b0bf8d9f13c6e2d2732dd7bd52413dccc791c562ab6265062c17d5abe60a42db0775e0b2352eba5e18d14fa2740c176d82edac4867c32'
             'bc517e5435253e202465532c4b2224cfe31d8cf1251de50dab5c339f70811fb5d9ca90d659315a1e7d075a9c812ba6563541140eaf92f2ed7c5291eb3efa1359'
@@ -94,8 +94,6 @@ fi
 _backports=(
   # hwdb/keyboard: fix match for for X+ Piccolo, again
   '7a53696201adccecb7ad1b49ad825c02842c6845'
-  # units: drop Before=sockets.target from networkd resolve hook
-  '20572a8938dd017a23478a66c04f5768b763cb56'
 )
 
 _reverts=(
