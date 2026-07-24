@@ -1,6 +1,6 @@
 # Maintainer: Philip Müller <philm[at]manjaro[dot]org>
-# Maintainer: Bernhard Landauer <bernhard[at]manjaro[dot]org>
 # Maintainer: Mark Wagie <mark at manjaro dot org>
+# Contributor: Bernhard Landauer <bernhard[at]manjaro[dot]org>
 # Contributor: Helmut Stult
 # Contributor: Christian Hesse <mail@eworm.de>
 
@@ -11,11 +11,11 @@ pkgname=('systemd'
          'systemd-sysvcompat'
          'systemd-tests'
          'systemd-ukify')
-_kernel='linux70'
+_kernel='linux71'
 # Upstream versioning is incompatible with pacman's version comparisons, one
 # way or another. We use proper version for pacman here (no dash for rc
 # release!), and change in source array below.
-pkgver=261.1
+pkgver=261.2
 pkgrel=1
 arch=('x86_64')
 license=('LGPL-2.1-or-later')
@@ -56,13 +56,13 @@ source=("git+https://github.com/systemd/systemd#tag=v${pkgver/rc/-rc}?signed"
         '35-systemd-enqueue-marked.hook'
         '35-systemd-udev-reload.hook'
         '35-systemd-update.hook')
-sha512sums=('70d0c0faddb4d313329109528a37b83186630a0aba16bd675d17682091662f226b36a76b7f5affee1dd78587d27db002f1cf7bb7f0b63a124f888eefaf2e1636'
+sha512sums=('1c2a3aed0b7c613040722ef1bd063a1f35d2f3993e0f678701ef5e4d42d31628804df477158e5fa2bb47e523a9969d01cfb7622762cf32ff44e0367e5f432368'
             'ddb9401e47d0bf01874f255803a4b2167ec631484189d29d03694101fd9c77724e735f16d99c5f4ffd8061ae78839b2826ff0e0a925a6f0dbca25f2cfb271a82'
             '72dfd0e513e61f391d2b0bf8d9f13c6e2d2732dd7bd52413dccc791c562ab6265062c17d5abe60a42db0775e0b2352eba5e18d14fa2740c176d82edac4867c32'
             'bc517e5435253e202465532c4b2224cfe31d8cf1251de50dab5c339f70811fb5d9ca90d659315a1e7d075a9c812ba6563541140eaf92f2ed7c5291eb3efa1359'
             '6200f2844bdcd230ef4efd27313a92b663a199fe7b3cf1794d17ca4d62bb2d7e9856e6a6e2ea0b912955df124c9d97374c70ae4ef2ff092b25296769fe9e8ba7'
             '32580b82e97573d3e499821e2ce415ff134c0ec52c9b44a3c0862c4007d347f55636d6afac3dfc6831a9b384c7448075bdf3a12f369b4d8b62b24dfdb9c8a76a'
-            '03269a4822e86142b30165f3c3f72d2dcb1bfa16949f6a0379a0ce7b354269862a5a2d2e053b1690bda9fabc0e93c64ec9796c65d3d4b1b51dfc9dfa561e12a1'
+            'f2f9c8de7fc10c84f8ad4b3286c6878d35cf80ac9841a55759db46f40e69b012b2d6a6638fb107a442c6e545558f864af1477f701bc0693dc452772be232b7a7'
             '299dcc7094ce53474521356647bdd2fb069731c08d14a872a425412fcd72da840727a23664b12d95465bf313e8e8297da31259508d1c62cc2dcea596160e21c5'
             'da7a97d5d3701c70dd5388b0440da39006ee4991ce174777931fea2aa8c90846a622b2b911f02ae4d5fffb92680d9a7e211c308f0f99c04896278e2ee0d9a4dc'
             '0d6bc3d928cfafe4e4e0bc04dbb95c5d2b078573e4f9e0576e7f53a8fab08a7077202f575d74a3960248c4904b5f7f0661bf17dbe163c524ab51dd30e3cb80f7'
@@ -195,31 +195,34 @@ package_systemd() {
     'GPL-2.0-or-later' # udev
     'MIT-0' # documentation and config files
   )
-  depends=("systemd-libs=${pkgver}"
-           'acl' 'bash' 'cryptsetup' 'dbus'
-           'dbus-units' 'kbd' 'kmod' 'hwdata'
-           'libgcrypt' 'libxcrypt' 'libidn2' 'lz4' 'pam'
-           'libelf' 'libseccomp' 'util-linux' 'xz' 'pcre2' 'audit'
-           'openssl')
+  depends=(
+    "systemd-libs=${pkgver}"
+    'acl' 'bash' 'cryptsetup' 'dbus'
+    'dbus-units' 'kbd' 'kmod' 'hwdata'
+    'libgcrypt' 'libxcrypt' 'libidn2' 'lz4' 'pam'
+    'libelf' 'libseccomp' 'util-linux' 'xz' 'pcre2' 'audit'
+    'openssl')
   provides=('nss-myhostname' "systemd-tools=$pkgver" "udev=$pkgver")
   replaces=('nss-myhostname' 'systemd-tools' 'udev')
   conflicts=('nss-myhostname' 'systemd-tools' 'udev')
-  optdepends=('libmicrohttpd: systemd-journal-gatewayd and systemd-journal-remote'
-              'apparmor: additional security features'
-              'quota-tools: kernel-level quota management'
-              'systemd-sysvcompat: symlink package to provide sysvinit binaries'
-              'systemd-ukify: combine kernel and initrd into a signed Unified Kernel Image'
-              'polkit: allow administration as unprivileged user'
-              'curl: systemd-journal-upload, machinectl pull-tar and pull-raw'
-              'gnutls: systemd-journal-gatewayd and systemd-journal-remote'
-              'qrencode: show QR codes'
-              'iptables: firewall features'
-              'libarchive: convert DDIs to tarballs'
-              'libbpf: support BPF programs'
-              'libpwquality: check password quality'
-              'libfido2: unlocking LUKS2 volumes with FIDO2 token'
-              'libp11-kit: support PKCS#11'
-              'tpm2-tss: unlocking LUKS2 volumes with TPM2')
+  optdepends=(
+    'apparmor: additional security features'
+    'curl: systemd-journal-upload, machinectl pull-tar and pull-raw'
+    'gnutls: systemd-journal-gatewayd and systemd-journal-remote'
+    'iptables: firewall features'
+    'libarchive: convert DDIs to tarballs'
+    'libbpf: support BPF programs'
+    'libfido2: unlocking LUKS2 volumes with FIDO2 token'
+    'libmicrohttpd: systemd-journal-gatewayd and systemd-journal-remote'
+    'libp11-kit: support PKCS#11'
+    'libpwquality: check password quality'
+    'polkit: allow administration as unprivileged user'
+    'qemu-base: systemd-vmspawn'
+    'qrencode: show QR codes'
+    'quota-tools: kernel-level quota management'
+    'systemd-sysvcompat: symlink package to provide sysvinit binaries'
+    'systemd-ukify: combine kernel and initrd into a signed Unified Kernel Image'
+    'tpm2-tss: unlocking LUKS2 volumes with TPM2')
   backup=(etc/systemd/coredump.conf
           etc/systemd/homed.conf
           etc/systemd/journald.conf
@@ -240,15 +243,14 @@ package_systemd() {
 
   meson install -C build --no-rebuild --destdir "$pkgdir" --quiet
 
-  # we'll create this on installation
-  rmdir "$pkgdir"/var/log/journal/remote
-
   # runtime libraries shipped with systemd-libs
   install -d -m0755 systemd-libs/lib/
   mv "$pkgdir"/usr/lib/lib{nss,systemd,udev}*.so* systemd-libs/lib/
   mv "$pkgdir"/usr/lib/pkgconfig systemd-libs/lib/pkgconfig
   mv "$pkgdir"/usr/include systemd-libs/include
   mv "$pkgdir"/usr/share/man/man3 systemd-libs/man3
+  install -d -m0755 systemd-libs/man8/
+  mv "$pkgdir"/usr/share/man/man8/*nss* systemd-libs/man8/
 
   # ukify shipped in separate package
   install -d -m0755 systemd-ukify/{bin,systemd,man1,install.d}
@@ -260,6 +262,7 @@ package_systemd() {
   mv "$pkgdir"/usr/lib/kernel/install.d/60-ukify.install systemd-ukify/install.d
 
   # manpages shipped with systemd-sysvcompat
+  rm "$pkgdir"/usr/share/man/man1/init.1
   rm "$pkgdir"/usr/share/man/man8/{halt,poweroff,reboot,shutdown}.8
 
   # executable (symlinks) shipped with systemd-sysvcompat
@@ -324,6 +327,7 @@ package_systemd-libs() {
   mv systemd-libs/lib "$pkgdir"/usr/lib
   mv systemd-libs/include "$pkgdir"/usr/include
   mv systemd-libs/man3 "$pkgdir"/usr/share/man/man3
+  mv systemd-libs/man8 "$pkgdir"/usr/share/man/man8
 }
 
 package_systemd-resolvconf() {
@@ -344,6 +348,8 @@ package_systemd-sysvcompat() {
   conflicts=('sysvinit')
   depends=("systemd=${pkgver}")
 
+  install -D -m0644 -t "$pkgdir"/usr/share/man/man1 \
+    build/man/init.1
   install -D -m0644 -t "$pkgdir"/usr/share/man/man8 \
     build/man/{halt,poweroff,reboot,shutdown}.8
 
